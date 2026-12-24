@@ -1,5 +1,11 @@
 import React from "react";
 import DashboardLayout, { NavItem } from "@/components/shared/DashboardLayout";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "My Account", // Renders: "My Account | VendoHub"
+};
+
 
 const buyerNavItems: NavItem[] = [
   { label: "Dashboard", href: "/account/dashboard", icon: "home" },
