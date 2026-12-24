@@ -14,6 +14,8 @@ import {
   FiBox,
   FiDollarSign,
   FiTruck,
+  FiHeart,
+  FiMapPin,
 } from "react-icons/fi";
 
 const iconMap: Record<string, IconType> = {
@@ -25,7 +27,12 @@ const iconMap: Record<string, IconType> = {
   box: FiBox,
   dollar: FiDollarSign,
   truck: FiTruck,
+  heart: FiHeart,
+  mapPin: FiMapPin,
 };
+
+// ... rest of Sidebar.tsx remains unchanged
+
 
 export interface NavItem {
   label: string;
