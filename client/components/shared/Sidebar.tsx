@@ -31,9 +31,6 @@ const iconMap: Record<string, IconType> = {
   mapPin: FiMapPin,
 };
 
-// ... rest of Sidebar.tsx remains unchanged
-
-
 export interface NavItem {
   label: string;
   href: string;
@@ -60,7 +57,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-20 bg-secondary/60 backdrop-blur-xs lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -68,23 +65,25 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-64 bg-slate-900 text-white transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
+        className={`fixed inset-y-0 left-0 z-30 w-64 transform bg-secondary-surface text-white transition-transform duration-200 ease-in-out lg:static lg:inset-0 lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between h-16 px-6 bg-slate-950">
-          <span className="text-lg font-bold tracking-wide">{portalTitle}</span>
+        <div className="flex h-16 items-center justify-between border-b border-white/10 bg-secondary px-container-x">
+          <span className="text-fluid-lg font-bold tracking-wide">
+            {portalTitle}
+          </span>
           <button
             type="button"
-            className="text-gray-400 hover:text-white lg:hidden"
+            className="text-white/60 transition-colors hover:text-white lg:hidden"
             onClick={onClose}
             aria-label="Close sidebar"
           >
-            <HiX className="w-6 h-6" />
+            <HiX className="h-6 w-6" />
           </button>
         </div>
 
-        <nav className="px-4 py-6 space-y-1">
+        <nav className="space-y-1 px-4 py-6">
           {navItems.map((item) => {
             const Icon = iconMap[item.icon] || FiHome;
             const isActive = pathname === item.href;
@@ -94,13 +93,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-fluid-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-indigo-600 text-white"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                    ? "bg-primary text-white shadow-xs"
+                    : "text-white/75 hover:bg-secondary/60 hover:text-white"
                 }`}
               >
-                <Icon className="w-5 h-5 shrink-0" />
+                <Icon className="h-5 w-5 shrink-0" />
                 <span>{item.label}</span>
               </Link>
             );
