@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import sendResponse from "../utils/sendResponse";
+import authRouter from "../modules/auth/auth.routes";
 
 const mainRouter: Router = Router();
 
@@ -15,5 +16,7 @@ mainRouter.get("/health", (_req: Request, res: Response) => {
     },
   });
 });
+
+mainRouter.use("/auth", authRouter);
 
 export default mainRouter;
