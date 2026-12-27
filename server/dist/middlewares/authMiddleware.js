@@ -6,21 +6,24 @@ const session_model_js_1 = require("../models/session.model.js");
 const user_model_js_1 = require("../models/user.model.js");
 const authMiddleware = async (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (!authHeader?.startsWith('Bearer ')) {
-        res.status(401).json({ message: 'Unauthorized' });
+    if (!authHeader?.startsWith("Bearer ")) {
+        res.status(401).json({ message: "Unauthorized" });
         return;
     }
     const token = authHeader.slice(7).trim();
     try {
         const { userId } = (0, jwt_js_1.verifyToken)(token);
-        const session = await session_model_js_1.Session.findOne({ token, expiresAt: { $gt: new Date() } });
+        const session = await session_model_js_1.Session.findOne({
+            token,
+            expiresAt: { $gt: new Date() },
+        });
         if (!session) {
-            res.status(401).json({ message: 'Session expired or invalid' });
+            res.status(401).json({ message: "Session expired or invalid" });
             return;
         }
         const user = await user_model_js_1.User.findById(userId);
         if (!user || !user.isActive) {
-            res.status(401).json({ message: 'User not found or inactive' });
+            res.status(401).json({ message: "User not found or inactive" });
             return;
         }
         req.user = {
@@ -36,7 +39,7 @@ const authMiddleware = async (req, res, next) => {
         next();
     }
     catch {
-        res.status(401).json({ message: 'Invalid or expired token' });
+        res.status(401).json({ message: "Invalid or expired token" });
     }
 };
 exports.authMiddleware = authMiddleware;
