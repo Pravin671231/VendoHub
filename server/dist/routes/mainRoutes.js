@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const sendResponse_1 = __importDefault(require("../utils/sendResponse"));
+const auth_routes_1 = __importDefault(require("../modules/auth/auth.routes"));
 const mainRouter = (0, express_1.Router)();
 // Health Check Route (/api/v1/health)
 mainRouter.get("/health", (_req, res) => {
@@ -18,4 +19,5 @@ mainRouter.get("/health", (_req, res) => {
         },
     });
 });
+mainRouter.use("/auth", auth_routes_1.default);
 exports.default = mainRouter;

@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const validateRequest_js_1 = require("../../middlewares/validateRequest.js");
+const authMiddleware_js_1 = require("../../middlewares/authMiddleware.js");
+const rabc_js_1 = require("../../middlewares/rabc.js");
+const auth_controller_js_1 = require("./auth.controller.js");
+const auth_schema_js_1 = require("./auth.schema.js");
+const authRouter = (0, express_1.Router)();
+authRouter.post("/register", (0, validateRequest_js_1.validateRequest)(auth_schema_js_1.registerSchema), auth_controller_js_1.authController.register);
+authRouter.post("/login", (0, validateRequest_js_1.validateRequest)(auth_schema_js_1.loginSchema), auth_controller_js_1.authController.login);
+authRouter.post("/logout", authMiddleware_js_1.authMiddleware, (0, rabc_js_1.requireRole)("buyer", "seller", "admin"), (0, validateRequest_js_1.validateRequest)(auth_schema_js_1.emptyAuthRequestSchema), auth_controller_js_1.authController.logout);
+authRouter.get("/me", authMiddleware_js_1.authMiddleware, (0, rabc_js_1.requireRole)("buyer", "seller", "admin"), (0, validateRequest_js_1.validateRequest)(auth_schema_js_1.emptyAuthRequestSchema), auth_controller_js_1.authController.getMe);
+exports.default = authRouter;
