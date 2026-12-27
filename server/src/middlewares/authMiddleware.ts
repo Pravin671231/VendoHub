@@ -1,8 +1,8 @@
-import type { Request, Response, NextFunction } from 'express';
-import type { Types } from 'mongoose';
-import { verifyToken } from '../utils/jwt.js';
-import { Session } from '../models/session.model.js';
-import { User, type UserRole } from '../models/user.model.js';
+import type { Request, Response, NextFunction } from "express";
+import type { Types } from "mongoose";
+import { verifyToken } from "../utils/jwt.js";
+import { Session } from "../models/session.model.js";
+import { User, type UserRole } from "../models/user.model.js";
 
 export interface AuthenticatedUser {
   id: string;
@@ -16,6 +16,7 @@ export interface AuthenticatedUser {
 }
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Express {
     interface Request {
       user?: AuthenticatedUser;
@@ -26,11 +27,11 @@ declare global {
 export const authMiddleware = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith('Bearer ')) {
-    res.status(401).json({ message: 'Unauthorized' });
+  if (!authHeader?.startsWith("Bearer ")) {
+    res.status(401).json({ message: "Unauthorized" });
     return;
   }
 
@@ -39,15 +40,18 @@ export const authMiddleware = async (
   try {
     const { userId } = verifyToken(token);
 
-    const session = await Session.findOne({ token, expiresAt: { $gt: new Date() } });
+    const session = await Session.findOne({
+      token,
+      expiresAt: { $gt: new Date() },
+    });
     if (!session) {
-      res.status(401).json({ message: 'Session expired or invalid' });
+      res.status(401).json({ message: "Session expired or invalid" });
       return;
     }
 
     const user = await User.findById(userId);
     if (!user || !user.isActive) {
-      res.status(401).json({ message: 'User not found or inactive' });
+      res.status(401).json({ message: "User not found or inactive" });
       return;
     }
 
@@ -64,6 +68,6 @@ export const authMiddleware = async (
 
     next();
   } catch {
-    res.status(401).json({ message: 'Invalid or expired token' });
+    res.status(401).json({ message: "Invalid or expired token" });
   }
 };
